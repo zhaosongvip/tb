@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小羊快办软件开发 — 小程序·APP·企业管理系统定制开发</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --c1:#0f172a;--c2:#1e293b;--c3:#334155;
+  --mint:#34d399;--mint-dim:rgba(52,211,153,.12);
+  --blue:#3b82f6;--violet:#8b5cf6;--rose:#f43f5e;--amber:#f59e0b;--sky:#0ea5e9;
+  --text:#f1f5f9;--text-mid:#94a3b8;--text-dim:#475569;
+  --radius:16px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  background:var(--c1);color:var(--text);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.material-symbols-rounded{font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--c1)}
+::-webkit-scrollbar-thumb{background:var(--c3);border-radius:3px}
+
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;transition:background .4s,box-shadow .4s}
+.nav.solid{background:rgba(15,23,42,.92);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.04)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem;letter-spacing:.5px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--mint),var(--sky));border-radius:10px;display:grid;place-items:center}
+.logo-icon .material-symbols-rounded{font-size:22px;color:var(--c1);font-variation-settings:'FILL' 1,'wght' 600}
+.nav-menu{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-menu a{font-size:.875rem;color:var(--text-mid);transition:color .25s;position:relative}
+.nav-menu a:hover{color:var(--text)}
+.nav-btn{height:36px;padding:0 1.2rem;border:1px solid var(--mint);border-radius:8px;background:transparent;color:var(--mint);font-size:.8rem;font-weight:500;cursor:pointer;transition:all .25s;font-family:inherit;letter-spacing:.5px}
+.nav-btn:hover{background:var(--mint);color:var(--c1)}
+.burger{display:none;background:none;border:none;cursor:pointer;width:32px;height:32px;position:relative}
+.burger span{display:block;width:20px;height:1.5px;background:var(--text);position:absolute;left:6px;transition:all .3s}
+.burger span:nth-child(1){top:10px}.burger span:nth-child(2){top:15px}.burger span:nth-child(3){top:20px}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem .4rem .5rem;background:var(--mint-dim);border:1px solid rgba(52,211,153,.2);border-radius:100px;font-size:.78rem;color:var(--mint);margin-bottom:1.5rem;font-weight:500}
+.hero-tag .material-symbols-rounded{font-size:18px;font-variation-settings:'FILL' 1}
+.hero-sub{font-size:clamp(.95rem,1.8vw,1.15rem);font-weight:300;color:var(--text-mid);margin-bottom:.5rem;letter-spacing:.5px}
+.hero h1{font-size:clamp(2.4rem,5.5vw,3.8rem);font-weight:900;line-height:1.12;margin-bottom:1.5rem;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--mint),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:1rem;color:var(--text-mid);line-height:1.9;margin-bottom:1.5rem;max-width:480px;font-weight:300}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.2rem}
+.hero-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .65rem;border-radius:6px;font-size:.7rem;font-weight:500;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:var(--text-dim);transition:all .3s}
+.hero-chip:hover{border-color:rgba(52,211,153,.2);color:var(--text-mid)}
+.hero-chip .material-symbols-rounded{font-size:13px;font-variation-settings:'FILL' 1,'wght' 400}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-fill{display:inline-flex;align-items:center;gap:.5rem;height:48px;padding:0 2rem;background:var(--mint);color:var(--c1);font-weight:600;font-size:.9rem;border-radius:12px;border:none;cursor:pointer;transition:all .3s;font-family:inherit}
+.btn-fill:hover{box-shadow:0 0 0 4px var(--mint-dim);transform:translateY(-2px)}
+.btn-fill .material-symbols-rounded{font-size:20px}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;height:48px;padding:0 2rem;background:rgba(255,255,255,.04);color:var(--text);font-weight:500;font-size:.9rem;border-radius:12px;border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:all .3s;font-family:inherit}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.btn-ghost .material-symbols-rounded{font-size:20px}
+
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:480px}
+#globe-canvas{width:520px;height:520px;max-width:100%;aspect-ratio:1;cursor:grab}
+#globe-canvas:active{cursor:grabbing}
+.globe-labels{position:absolute;inset:0;pointer-events:none}
+.g-label{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:.4rem;padding:.3rem .7rem;background:rgba(15,23,42,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-radius:8px;font-size:.72rem;font-weight:500;white-space:nowrap;pointer-events:auto;cursor:default;will-change:transform,opacity;transition:border-color .3s}
+.g-label:hover{border-color:rgba(52,211,153,.3)}
+.g-label .material-symbols-rounded{font-size:14px;font-variation-settings:'FILL' 1,'wght' 400}
+.g-label .dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.g-label[data-c="1"]{color:var(--mint)}.g-label[data-c="1"] .dot{background:var(--mint);box-shadow:0 0 6px var(--mint)}
+.g-label[data-c="2"]{color:var(--blue)}.g-label[data-c="2"] .dot{background:var(--blue);box-shadow:0 0 6px var(--blue)}
+.g-label[data-c="3"]{color:var(--amber)}.g-label[data-c="3"] .dot{background:var(--amber);box-shadow:0 0 6px var(--amber)}
+.g-label[data-c="4"]{color:var(--violet)}.g-label[data-c="4"] .dot{background:var(--violet);box-shadow:0 0 6px var(--violet)}
+.g-label[data-c="5"]{color:var(--sky)}.g-label[data-c="5"] .dot{background:var(--sky);box-shadow:0 0 6px var(--sky)}
+.g-label[data-c="6"]{color:var(--rose)}.g-label[data-c="6"] .dot{background:var(--rose);box-shadow:0 0 6px var(--rose)}
+.g-label .lbl-line{width:20px;height:1px;opacity:.3}
+.g-label[data-c="1"] .lbl-line{background:var(--mint)}
+.g-label[data-c="2"] .lbl-line{background:var(--blue)}
+.g-label[data-c="3"] .lbl-line{background:var(--amber)}
+.g-label[data-c="4"] .lbl-line{background:var(--violet)}
+.g-label[data-c="5"] .lbl-line{background:var(--sky)}
+.g-label[data-c="6"] .lbl-line{background:var(--rose)}
+
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.08;pointer-events:none}
+.glow-1{background:var(--mint);top:-200px;right:-100px}
+.glow-2{background:var(--blue);bottom:-200px;left:-100px}
+
+/* ---------- SECTION ---------- */
+section{padding:clamp(4rem,10vw,7rem) 0}
+.sec-label{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:600;color:var(--mint);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem}
+.sec-label .material-symbols-rounded{font-size:16px;font-variation-settings:'FILL' 1}
+.sec-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;line-height:1.25;margin-bottom:.8rem;letter-spacing:-.5px}
+.sec-desc{color:var(--text-mid);font-size:.95rem;line-height:1.8;max-width:520px;font-weight:300}
+.sec-head{margin-bottom:3.5rem}
+.sec-head-center{text-align:center}.sec-head-center .sec-desc{margin:0 auto}
+
+/* ---------- SERVICES ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.svc{position:relative;background:var(--c2);border:1px solid rgba(255,255,255,.04);border-radius:var(--radius);padding:2rem 1.8rem;transition:all .45s cubic-bezier(.4,0,.2,1);overflow:hidden}
+.svc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .4s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.08);box-shadow:0 20px 60px -15px rgba(0,0,0,.5)}
+.svc:hover::before{opacity:1}
+.svc:nth-child(1)::before{background:linear-gradient(90deg,var(--mint),var(--sky))}
+.svc:nth-child(2)::before{background:linear-gradient(90deg,var(--blue),var(--violet))}
+.svc:nth-child(3)::before{background:linear-gradient(90deg,var(--amber),var(--rose))}
+.svc:nth-child(4)::before{background:linear-gradient(90deg,var(--sky),var(--blue))}
+.svc:nth-child(5)::before{background:linear-gradient(90deg,var(--rose),var(--violet))}
+.svc:nth-child(6)::before{background:linear-gradient(90deg,var(--violet),var(--mint))}
+.svc-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:1.3rem}
+.svc-icon .material-symbols-rounded{font-size:26px;font-variation-settings:'FILL' 0,'wght' 300}
+.svc:nth-child(1) .svc-icon{background:rgba(52,211,153,.1);color:var(--mint)}
+.svc:nth-child(2) .svc-icon{background:rgba(59,130,246,.1);color:var(--blue)}
+.svc:nth-child(3) .svc-icon{background:rgba(245,158,11,.1);color:var(--amber)}
+.svc:nth-child(4) .svc-icon{background:rgba(14,165,233,.1);color:var(--sky)}
+.svc:nth-child(5) .svc-icon{background:rgba(244,63,94,.1);color:var(--rose)}
+.svc:nth-child(6) .svc-icon{background:rgba(139,92,246,.1);color:var(--violet)}
+.svc h3{font-size:1.12rem;font-weight:700;margin-bottom:.6rem}
+.svc p{font-size:.85rem;color:var(--text-mid);line-height:1.75;margin-bottom:1.1rem;font-weight:300}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.svc-tags span{font-size:.7rem;padding:.2rem .65rem;border-radius:6px;background:rgba(255,255,255,.04);color:var(--text-dim);border:1px solid rgba(255,255,255,.04);font-weight:400}
+
+/* ---------- PROCESS ---------- */
+.process-bg{background:linear-gradient(180deg,var(--c1),var(--c2),var(--c1))}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;counter-reset:step}
+.steps::before{content:'';position:absolute;top:38px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--c3),var(--mint),var(--c3),transparent)}
+.step{text-align:center;position:relative;padding:0 .8rem;counter-increment:step}
+.step-dot{width:28px;height:28px;border-radius:50%;background:var(--c1);border:2px solid var(--c3);display:grid;place-items:center;margin:24px auto 1.2rem;position:relative;z-index:2;transition:all .4s}
+.step-dot .material-symbols-rounded{font-size:14px;color:var(--text-dim);font-variation-settings:'FILL' 1,'wght' 600;transition:color .4s}
+.step:hover .step-dot{border-color:var(--mint);box-shadow:0 0 0 6px var(--mint-dim)}
+.step:hover .step-dot .material-symbols-rounded{color:var(--mint)}
+.step-num{font-size:.65rem;color:var(--text-dim);letter-spacing:2px;margin-bottom:.5rem;font-weight:600}
+.step h4{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.step p{font-size:.78rem;color:var(--text-mid);line-height:1.7;font-weight:300}
+
+/* ---------- SHOWCASE ---------- */
+#showcase{padding:clamp(3rem,6vw,5rem) 0}
+#showcase .sec-head{margin-bottom:2.5rem}
+.demos{display:flex;flex-direction:column;gap:2.5rem;max-width:100%}
+.demo-row{display:flex;gap:1.5rem;justify-content:center;align-items:flex-start}
+.demo-row-browser{gap:1.5rem}
+.demo-row-phone{gap:2rem}
+
+.demo-item{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0}
+.demo-row-browser .demo-item{max-width:560px}
+.demo-row-phone .demo-item{max-width:240px}
+
+/* --- Device Shell: Phone --- */
+.device-phone{width:100%;margin:0 auto;position:relative}
+.device-phone .shell{border-radius:30px;border:3px solid #2a2f3e;background:#111827;padding:8px 6px;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03),inset 0 1px 0 rgba(255,255,255,.06)}
+.device-phone .notch{width:60px;height:5px;background:#1e2333;border-radius:3px;margin:0 auto 6px}
+.device-phone .screen{border-radius:20px;overflow:hidden;aspect-ratio:9/19.5;position:relative;background:var(--c1)}
+.device-phone .screen-slides{display:flex;height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.device-phone .screen-slide{min-width:100%;display:flex;flex-direction:column;overflow:hidden}
+.device-phone .home-btn{width:32px;height:4px;background:#2a2f3e;border-radius:2px;margin:6px auto 0}
+
+/* --- Device Shell: Browser --- */
+.device-browser{width:100%;position:relative}
+.device-browser .shell{border-radius:14px;border:2px solid #2a2f3e;background:#111827;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03),inset 0 1px 0 rgba(255,255,255,.06)}
+.device-browser .toolbar{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#161c2d;border-bottom:1px solid rgba(255,255,255,.05)}
+.device-browser .tb-dots{display:flex;gap:5px}
+.device-browser .tb-dot{width:8px;height:8px;border-radius:50%}
+.device-browser .tb-dot:nth-child(1){background:#ef4444}.device-browser .tb-dot:nth-child(2){background:#eab308}.device-browser .tb-dot:nth-child(3){background:#22c55e}
+.device-browser .tb-url{flex:1;height:24px;background:rgba(255,255,255,.05);border-radius:5px;margin-left:10px;display:flex;align-items:center;padding:0 10px;font-size:.65rem;color:var(--text-dim);gap:4px}
+.device-browser .screen{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--c1)}
+.device-browser .screen-slides{display:flex;height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.device-browser .screen-slide{min-width:100%;display:flex;flex-direction:column;overflow:hidden}
+
+/* --- Mock UI: sidebar (browser) --- */
+.s-sidebar{display:flex;flex:1;min-height:0}
+.s-side{width:28%;background:rgba(0,0,0,.18);border-right:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;padding:.4rem 0;overflow:auto}
+.s-side-item{display:flex;align-items:center;gap:.3rem;padding:.3rem .5rem;font-size:.55rem;color:rgba(255,255,255,.55);cursor:default;transition:all .2s;border-left:2px solid transparent}
+.s-side-item.active{color:inherit;background:rgba(255,255,255,.04);border-left-color:currentColor}
+.s-side-item .material-symbols-rounded{font-size:13px}
+.s-main{flex:1;display:flex;flex-direction:column;overflow:auto}
+
+/* --- Mock UI: header bar --- */
+.s-header{display:flex;align-items:center;justify-content:space-between;padding:.4rem .6rem;background:rgba(0,0,0,.15);border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.s-header-title{font-size:.65rem;font-weight:700;letter-spacing:.3px}
+.s-header-right{display:flex;gap:.3rem;align-items:center}
+.s-header-right .material-symbols-rounded{font-size:14px;opacity:.7}
+
+/* --- Mock UI: list rows --- */
+.s-list{flex:1;overflow:auto;padding:.2rem 0}
+.s-row{display:flex;align-items:center;gap:.45rem;padding:.4rem .6rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.s-row-icon{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+.s-row-icon .material-symbols-rounded{font-size:14px;font-variation-settings:'FILL' 0,'wght' 400}
+.s-row-main{flex:1;min-width:0}
+.s-row-main strong{display:block;font-size:.62rem;font-weight:600;margin-bottom:1px}
+.s-row-main span{color:rgba(255,255,255,.55);font-size:.52rem}
+.s-row-badge{font-size:.45rem;padding:.1rem .35rem;border-radius:4px;font-weight:600;white-space:nowrap}
+.s-row-meta{font-size:.5rem;color:rgba(255,255,255,.45);white-space:nowrap}
+
+/* --- Mock UI: stat blocks --- */
+.s-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;padding:.5rem .6rem;flex-shrink:0}
+.s-stat{background:rgba(0,0,0,.12);border-radius:8px;padding:.4rem .3rem;text-align:center;border:1px solid rgba(255,255,255,.05)}
+.s-stat-num{font-size:.75rem;font-weight:800;display:block;letter-spacing:-.5px}
+.s-stat-label{font-size:.45rem;color:rgba(255,255,255,.55);margin-top:2px;display:block}
+
+/* --- Mock UI: progress bar --- */
+.s-progress{height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:3px}
+.s-progress-fill{height:100%;border-radius:2px;transition:width .6s}
+
+/* --- Mock UI: tabs --- */
+.s-tabs{display:flex;gap:0;padding:0 .6rem;background:rgba(0,0,0,.08);border-top:1px solid rgba(255,255,255,.05);flex-shrink:0}
+.s-tab{padding:.35rem .5rem;font-size:.52rem;font-weight:500;color:rgba(255,255,255,.5);border-bottom:2px solid transparent;flex:1;text-align:center}
+.s-tab.active{color:inherit;border-bottom-color:currentColor}
+
+/* --- Mock UI: card grid (browser) --- */
+.s-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem;padding:.5rem .6rem;flex:1;min-height:0;overflow:auto}
+.s-card{background:rgba(0,0,0,.12);border-radius:10px;padding:.5rem;border:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;gap:.15rem}
+.s-card h4{font-size:.6rem;font-weight:700}
+.s-card p{font-size:.48rem;color:rgba(255,255,255,.6);line-height:1.5}
+.s-card .material-symbols-rounded{font-size:18px;margin-bottom:.1rem;opacity:.85}
+
+/* --- Nav dots & info --- */
+.demo-nav{display:flex;justify-content:center;gap:.35rem;margin-top:.6rem}
+.demo-dot{width:6px;height:6px;border-radius:50%;background:var(--c3);border:none;cursor:pointer;transition:all .3s;padding:0}
+.demo-dot.active{background:var(--mint);box-shadow:0 0 6px var(--mint)}
+.demo-info{text-align:center;margin-top:.6rem}
+.demo-info h4{font-size:.95rem;font-weight:700;margin-bottom:.15rem}
+.demo-info p{font-size:.72rem;color:var(--text-mid);font-weight:300}
+
+/* ---------- TECH MARQUEE ---------- */
+.marquee-section{border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);padding:2.5rem 0;overflow:hidden}
+.marquee-track{display:flex;gap:2rem;animation:scroll-x 40s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-chip{display:flex;align-items:center;gap:.6rem;padding:.6rem 1.2rem;border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.82rem;font-weight:500;white-space:nowrap;color:var(--text-mid);transition:all .3s}
+.marquee-chip:hover{border-color:var(--mint);color:var(--text)}
+.marquee-chip .material-symbols-rounded{font-size:20px;font-variation-settings:'FILL' 0,'wght' 300}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
+
+/* ---------- PRICING ---------- */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.plan{background:var(--c2);border:1px solid rgba(255,255,255,.04);border-radius:var(--radius);padding:2.2rem;position:relative;transition:all .4s;overflow:hidden}
+.plan:hover{transform:translateY(-5px)}
+.plan.hot{border-color:rgba(52,211,153,.25)}
+.plan.hot::after{content:'推荐';position:absolute;top:1.2rem;right:1.2rem;font-size:.65rem;font-weight:700;padding:.2rem .7rem;border-radius:6px;background:var(--mint);color:var(--c1);letter-spacing:1px}
+.plan-name{font-size:.78rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem}
+.plan-price{font-size:2.6rem;font-weight:900;margin-bottom:.3rem;letter-spacing:-2px}
+.plan-price small{font-size:.85rem;font-weight:400;color:var(--text-dim);letter-spacing:0}
+.plan-desc{font-size:.82rem;color:var(--text-mid);margin-bottom:1.8rem;font-weight:300}
+.plan-list{list-style:none;margin-bottom:2rem}
+.plan-list li{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;font-size:.85rem;color:var(--text-mid);border-bottom:1px solid rgba(255,255,255,.03);font-weight:300}
+.plan-list .material-symbols-rounded{font-size:18px;color:var(--mint);font-variation-settings:'FILL' 1,'wght' 400}
+.plan-btn{display:block;width:100%;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--text);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .3s;font-family:inherit}
+.plan-btn:hover{border-color:var(--mint);color:var(--mint)}
+.plan.hot .plan-btn{background:var(--mint);color:var(--c1);border-color:var(--mint)}
+.plan.hot .plan-btn:hover{box-shadow:0 0 0 4px var(--mint-dim)}
+
+/* ---------- WHY US ---------- */
+.why-bg{background:var(--c2)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.why-card{display:flex;gap:1.2rem;padding:1.8rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:var(--radius);transition:all .4s}
+.why-card:hover{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+.why-icon{width:44px;height:44px;min-width:44px;border-radius:12px;display:grid;place-items:center}
+.why-icon .material-symbols-rounded{font-size:22px;font-variation-settings:'FILL' 0,'wght' 300}
+.why-card:nth-child(1) .why-icon{background:rgba(52,211,153,.1);color:var(--mint)}
+.why-card:nth-child(2) .why-icon{background:rgba(59,130,246,.1);color:var(--blue)}
+.why-card:nth-child(3) .why-icon{background:rgba(139,92,246,.1);color:var(--violet)}
+.why-card:nth-child(4) .why-icon{background:rgba(245,158,11,.1);color:var(--amber)}
+.why-card:nth-child(5) .why-icon{background:rgba(244,63,94,.1);color:var(--rose)}
+.why-card:nth-child(6) .why-icon{background:rgba(14,165,233,.1);color:var(--sky)}
+.why-card h4{font-size:1rem;font-weight:700;margin-bottom:.35rem}
+.why-card p{font-size:.82rem;color:var(--text-mid);line-height:1.7;font-weight:300}
+
+/* ---------- REVIEWS ---------- */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.review{background:var(--c2);border:1px solid rgba(255,255,255,.04);border-radius:var(--radius);padding:1.8rem;transition:all .4s}
+.review:hover{border-color:rgba(255,255,255,.08)}
+.review-stars{display:flex;gap:2px;margin-bottom:1rem}
+.review-stars .material-symbols-rounded{font-size:16px;color:var(--amber);font-variation-settings:'FILL' 1,'wght' 400}
+.review-text{font-size:.88rem;color:var(--text-mid);line-height:1.85;margin-bottom:1.2rem;font-weight:300}
+.review-author{display:flex;align-items:center;gap:.8rem}
+.review-avatar{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--c1)}
+.review-meta h5{font-size:.85rem;font-weight:600}
+.review-meta p{font-size:.72rem;color:var(--text-dim)}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;overflow:hidden}
+.cta-card{position:relative;z-index:2;background:linear-gradient(135deg,rgba(52,211,153,.06),rgba(59,130,246,.06));border:1px solid rgba(52,211,153,.12);border-radius:24px;padding:clamp(2.5rem,6vw,4rem);text-align:center;overflow:hidden}
+.cta-card::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;background:radial-gradient(circle,rgba(52,211,153,.06),transparent 70%);pointer-events:none}
+.cta-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:.8rem;letter-spacing:-.5px}
+.cta-desc{color:var(--text-mid);font-size:.95rem;line-height:1.8;max-width:500px;margin:0 auto 2rem;font-weight:300}
+.cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.cta-contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+.cta-chip{display:flex;align-items:center;gap:.5rem;padding:.55rem 1.1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.82rem;color:var(--text-mid);font-weight:400}
+.cta-chip .material-symbols-rounded{font-size:18px;color:var(--mint);font-variation-settings:'FILL' 0,'wght' 300}
+
+/* ---------- FOOTER ---------- */
+.footer{border-top:1px solid rgba(255,255,255,.04);padding:2rem 0;text-align:center}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.footer-links a{font-size:.8rem;color:var(--text-dim);transition:color .3s}
+.footer-links a:hover{color:var(--text)}
+.footer p{font-size:.75rem;color:var(--text-dim)}
+
+/* ---------- SCROLL REVEAL ---------- */
+[data-reveal]{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+[data-reveal].visible{opacity:1;transform:none}
+[data-reveal="left"]{transform:translateX(-32px)}
+[data-reveal="right"]{transform:translateX(32px)}
+[data-reveal="scale"]{transform:scale(.92)}
+[data-reveal="left"].visible,[data-reveal="right"].visible,[data-reveal="scale"].visible{transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1024px){
+  .services-grid,.pricing-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:2rem}
+  .steps::before{display:none}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-desc{margin:0 auto 2.2rem}
+  .hero-actions{justify-content:center}
+  .hero-visual{min-height:280px;margin-top:2rem}
+  #globe-canvas{width:340px;height:340px}
+  .why-grid{grid-template-columns:1fr}
+  .g-label{font-size:.65rem;padding:.25rem .55rem}
+  .g-label .lbl-line{width:12px}
+  .demo-row-browser{flex-direction:column;align-items:center}
+  .demo-row-browser .demo-item{max-width:100%}
+  .demo-row-phone{flex-wrap:wrap}
+  .demo-row-phone .demo-item{max-width:200px}
+}
+@media(max-width:640px){
+  .services-grid,.pricing-grid,.reviews-grid,.steps{grid-template-columns:1fr}
+  .demo-row-phone{justify-content:center;gap:1rem}
+  .demo-row-phone .demo-item{max-width:160px}
+  .nav-menu{position:fixed;inset:0;background:rgba(15,23,42,.97);backdrop-filter:blur(20px);flex-direction:column;justify-content:center;align-items:center;gap:2rem;transform:translateX(100%);transition:transform .4s}
+  .nav-menu.open{transform:translateX(0)}
+  .nav-menu .nav-btn{display:inline-flex}
+  .burger{display:block}
+  .nav>.wrap>.nav-btn{display:none}
+  .globe-labels{display:none}
+  .s-side{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon"><span class="material-symbols-rounded">code</span></div>
+      小羊快办
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#services">服务项目</a></li>
+      <li><a href="#process">开发流程</a></li>
+      <li><a href="#showcase">案例展示</a></li>
+      <li><a href="#pricing">价格方案</a></li>
+      <li><a href="#contact">联系我们</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-tag" data-reveal>
+        <span class="material-symbols-rounded">storefront</span>
+        淘宝店铺 · 小羊快办软件开发
+      </div>
+      <p class="hero-sub" data-reveal>专业软件定制，从想法到上线</p>
+      <h1 data-reveal>把你的需求<br><em>变成好用的产品</em></h1>
+      <p class="hero-desc" data-reveal>小程序、APP、企业管理系统、网站、自动化工具……<br>不搞花架子，只做能落地、能赚钱的软件。</p>
+      <div class="hero-chips" data-reveal>
+        <span class="hero-chip"><span class="material-symbols-rounded" style="color:var(--mint)">widgets</span>小程序</span>
+        <span class="hero-chip"><span class="material-symbols-rounded" style="color:var(--blue)">smartphone</span>APP</span>
+        <span class="hero-chip"><span class="material-symbols-rounded" style="color:var(--amber)">shopping_bag</span>电商</span>
+        <span class="hero-chip"><span class="material-symbols-rounded" style="color:var(--violet)">apartment</span>企业系统</span>
+        <span class="hero-chip"><span class="material-symbols-rounded" style="color:var(--sky)">extension</span>插件</span>
+        <span class="hero-chip"><span class="material-symbols-rounded" style="color:var(--rose)">support_agent</span>智能客服</span>
+        <span class="hero-chip"><span class="material-symbols-rounded" style="color:var(--mint)">hub</span>物联网</span>
+        <span class="hero-chip"><span class="material-symbols-rounded" style="color:var(--blue)">monitoring</span>数据大屏</span>
+      </div>
+      <div class="hero-actions" data-reveal>
+        <a href="https://shop544866897.taobao.com/?spm=a21n57.shop_search.0.0.6f211513Dwc1BC" target="_blank" class="btn-fill">
+          <span class="material-symbols-rounded">shopping_bag</span>
+          访问淘宝店铺
+        </a>
+        <a href="#services" class="btn-ghost">
+          <span class="material-symbols-rounded">arrow_downward</span>
+          看看我们做什么
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual" data-reveal="scale">
+      <canvas id="globe-canvas"></canvas>
+      <div class="globe-labels" id="globeLabels">
+        <div class="g-label" data-lat="39.9" data-lon="116.4" data-c="1"><span class="dot"></span><span class="lbl-line"></span><span class="material-symbols-rounded">widgets</span>小程序开发</div>
+        <div class="g-label" data-lat="37.77" data-lon="-122.4" data-c="2"><span class="dot"></span><span class="lbl-line"></span><span class="material-symbols-rounded">smartphone</span>APP 开发</div>
+        <div class="g-label" data-lat="51.51" data-lon="-0.13" data-c="3"><span class="dot"></span><span class="lbl-line"></span><span class="material-symbols-rounded">shopping_bag</span>电商系统</div>
+        <div class="g-label" data-lat="1.35" data-lon="103.8" data-c="4"><span class="dot"></span><span class="lbl-line"></span><span class="material-symbols-rounded">apartment</span>企业管理</div>
+        <div class="g-label" data-lat="-33.87" data-lon="151.2" data-c="5"><span class="dot"></span><span class="lbl-line"></span><span class="material-symbols-rounded">hub</span>物联网</div>
+        <div class="g-label" data-lat="35.7" data-lon="139.7" data-c="6"><span class="dot"></span><span class="lbl-line"></span><span class="material-symbols-rounded">support_agent</span>智能客服</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head sec-head-center" data-reveal>
+      <div class="sec-label"><span class="material-symbols-rounded">grid_view</span> 服务项目</div>
+      <h2 class="sec-title">你想做的，我们都能搞定</h2>
+      <p class="sec-desc">不只是写代码——从产品规划、UI设计到开发部署，一条龙帮你落地</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc" data-reveal>
+        <div class="svc-icon"><span class="material-symbols-rounded">widgets</span></div>
+        <h3>小程序开发</h3>
+        <p>微信、支付宝、抖音、百度多端覆盖。商城下单、在线预约、会员体系、分销裂变……一套代码跑通所有平台。</p>
+        <div class="svc-tags"><span>微信小程序</span><span>支付宝</span><span>抖音</span><span>Uni-app</span><span>Taro</span></div>
+      </div>
+      <div class="svc" data-reveal>
+        <div class="svc-icon"><span class="material-symbols-rounded">smartphone</span></div>
+        <h3>APP 应用开发</h3>
+        <p>苹果安卓双端交付，支持原生和跨平台。社交、电商、工具、直播——高性能流畅体验，上架应用商店全程协助。</p>
+        <div class="svc-tags"><span>Flutter</span><span>React Native</span><span>iOS</span><span>Android</span></div>
+      </div>
+      <div class="svc" data-reveal>
+        <div class="svc-icon"><span class="material-symbols-rounded">apartment</span></div>
+        <h3>企业管理系统</h3>
+        <p>ERP、CRM、OA、进销存、HR人事……告别 Excel 时代。流程自动化跑起来，团队协作效率直接拉满。</p>
+        <div class="svc-tags"><span>ERP</span><span>CRM</span><span>OA</span><span>进销存</span><span>SCRM</span></div>
+      </div>
+      <div class="svc" data-reveal>
+        <div class="svc-icon"><span class="material-symbols-rounded">language</span></div>
+        <h3>网站 / 电商平台</h3>
+        <p>企业官网、品牌展示站、B2B/B2C商城、知识付费。响应式适配所有终端，SEO 友好，转化率看得见。</p>
+        <div class="svc-tags"><span>企业官网</span><span>商城系统</span><span>H5</span><span>SEO优化</span></div>
+      </div>
+      <div class="svc" data-reveal>
+        <div class="svc-icon"><span class="material-symbols-rounded">insert_chart</span></div>
+        <h3>数据大屏 / BI</h3>
+        <p>数据可视化大屏、管理驾驶舱、智能报表。实时数据看得清、分析看得透，让老板的决策有据可依。</p>
+        <div class="svc-tags"><span>数据大屏</span><span>BI报表</span><span>实时分析</span><span>ECharts</span></div>
+      </div>
+      <div class="svc" data-reveal>
+        <div class="svc-icon"><span class="material-symbols-rounded">hub</span></div>
+        <h3>物联网 / 智能硬件</h3>
+        <p>设备接入、远程监控、数据采集上云。工厂车间、智慧农业、智能家居——让硬件长出"大脑"。</p>
+        <div class="svc-tags"><span>IoT平台</span><span>MQTT</span><span>设备管理</span><span>边缘计算</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-bg" id="process">
+  <div class="wrap">
+    <div class="sec-head sec-head-center" data-reveal>
+      <div class="sec-label"><span class="material-symbols-rounded">route</span> 开发流程</div>
+      <h2 class="sec-title">五步走，从想法到上线</h2>
+      <p class="sec-desc">标准化流程 + 灵活沟通，不让你多操一份心</p>
+    </div>
+    <div class="steps" data-reveal>
+      <div class="step">
+        <div class="step-dot"><span class="material-symbols-rounded">chat</span></div>
+        <div class="step-num">STEP 01</div>
+        <h4>聊需求</h4>
+        <p>一对一深聊你的业务场景，快速理清核心功能，不懂技术也没关系</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"><span class="material-symbols-rounded">draw</span></div>
+        <div class="step-num">STEP 02</div>
+        <h4>出方案</h4>
+        <p>需求文档 + UI原型图 + 技术架构，看得见摸得着再动手</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"><span class="material-symbols-rounded">code</span></div>
+        <div class="step-num">STEP 03</div>
+        <h4>写代码</h4>
+        <p>敏捷迭代，每周可视化进度，想改随时提，灵活应对变化</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"><span class="material-symbols-rounded">rocket_launch</span></div>
+        <div class="step-num">STEP 04</div>
+        <h4>测试上线</h4>
+        <p>多轮测试不留死角，部署上线 + 应用商店上架全程搞定</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"><span class="material-symbols-rounded">support_agent</span></div>
+        <div class="step-num">STEP 05</div>
+        <h4>持续维护</h4>
+        <p>交付不是终点。免费维保期 + 长期技术支持，有事随时找</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section id="showcase">
+  <div class="wrap">
+    <div class="sec-head sec-head-center" data-reveal>
+      <div class="sec-label"><span class="material-symbols-rounded">workspace_premium</span> 案例展示</div>
+      <h2 class="sec-title">做出来的才算数</h2>
+      <p class="sec-desc">点击底部圆点切换页面，感受真实产品交互</p>
+    </div>
+    <div class="demos">
+
+      <!-- ====== 第一行：2个浏览器窗口 ====== -->
+      <div class="demo-row demo-row-browser">
+
+        <!-- OA 企业管理 -->
+        <div class="demo-item" data-reveal="scale">
+          <div class="device-browser">
+            <div class="shell">
+              <div class="toolbar"><div class="tb-dots"><span class="tb-dot"></span><span class="tb-dot"></span><span class="tb-dot"></span></div><div class="tb-url"><span class="material-symbols-rounded" style="font-size:11px">lock</span>oa.company.com/dashboard</div></div>
+              <div class="screen" data-slides="3">
+                <div class="screen-slides">
+                  <!-- OA-1: 工作台 -->
+                  <div class="screen-slide" style="background:#1a1040">
+                    <div class="s-sidebar" style="color:#c4b5fd">
+                      <div class="s-side">
+                        <div class="s-side-item active"><span class="material-symbols-rounded">dashboard</span>工作台</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">approval</span>审批</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">groups</span>通讯录</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">event</span>日程</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">bar_chart</span>报表</div>
+                      </div>
+                      <div class="s-main">
+                        <div class="s-header"><span class="s-header-title">工作台 · 总览</span><span class="s-header-right"><span class="material-symbols-rounded">notifications</span><span class="material-symbols-rounded">account_circle</span></span></div>
+                        <div class="s-stats" style="grid-template-columns:repeat(4,1fr)">
+                          <div class="s-stat"><span class="s-stat-num">8</span><span class="s-stat-label">待办事项</span></div>
+                          <div class="s-stat"><span class="s-stat-num">3</span><span class="s-stat-label">待审批</span></div>
+                          <div class="s-stat"><span class="s-stat-num">2</span><span class="s-stat-label">今日会议</span></div>
+                          <div class="s-stat"><span class="s-stat-num">156</span><span class="s-stat-label">日报提交</span></div>
+                        </div>
+                        <div class="s-list">
+                          <div class="s-row"><div class="s-row-icon" style="background:rgba(196,181,253,.15)"><span class="material-symbols-rounded">pending_actions</span></div><div class="s-row-main"><strong>张三 · 请假审批</strong><span>事假 2 天 · 等待审批</span></div><div class="s-row-badge" style="background:rgba(251,191,36,.15);color:#fbbf24">待处理</div></div>
+                          <div class="s-row"><div class="s-row-icon" style="background:rgba(196,181,253,.15)"><span class="material-symbols-rounded">receipt</span></div><div class="s-row-main"><strong>李四 · 报销单 ¥1,280</strong><span>差旅费 · 已提交</span></div><div class="s-row-badge" style="background:rgba(52,211,153,.15);color:#34d399">审批中</div></div>
+                          <div class="s-row"><div class="s-row-icon" style="background:rgba(196,181,253,.15)"><span class="material-symbols-rounded">task</span></div><div class="s-row-main"><strong>周报 · 研发部</strong><span>本周进度 85%</span></div><div class="s-row-badge" style="background:rgba(96,165,250,.15);color:#60a5fa">进行中</div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- OA-2: 审批流 -->
+                  <div class="screen-slide" style="background:#1a1040">
+                    <div class="s-sidebar" style="color:#c4b5fd">
+                      <div class="s-side">
+                        <div class="s-side-item"><span class="material-symbols-rounded">dashboard</span>工作台</div>
+                        <div class="s-side-item active"><span class="material-symbols-rounded">approval</span>审批</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">groups</span>通讯录</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">event</span>日程</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">bar_chart</span>报表</div>
+                      </div>
+                      <div class="s-main">
+                        <div class="s-header"><span class="s-header-title">审批管理</span><span class="s-header-right"><span class="material-symbols-rounded">add_circle</span></span></div>
+                        <div class="s-list">
+                          <div class="s-row"><div class="s-row-icon" style="background:rgba(196,181,253,.15)"><span class="material-symbols-rounded">edit_note</span></div><div class="s-row-main"><strong>请假申请 · 张三</strong><span>事假 2 天 · 2/28 - 3/1</span></div><div class="s-row-badge" style="background:rgba(251,191,36,.15);color:#fbbf24">待审批</div></div>
+                          <div class="s-row"><div class="s-row-icon" style="background:rgba(196,181,253,.15)"><span class="material-symbols-rounded">payments</span></div><div class="s-row-main"><strong>报销 · 李四 · ¥1,280</strong><span>差旅费 · 法务已签</span></div><div class="s-row-badge" style="background:rgba(52,211,153,.15);color:#34d399">已通过</div></div>
+                          <div class="s-row"><div class="s-row-icon" style="background:rgba(196,181,253,.15)"><span class="material-symbols-rounded">description</span></div><div class="s-row-main"><strong>合同审批 · 采购部</strong><span>供应商合同 · 三方会签</span></div><div class="s-row-badge" style="background:rgba(96,165,250,.15);color:#60a5fa">审批中</div></div>
+                          <div class="s-row"><div class="s-row-icon" style="background:rgba(196,181,253,.15)"><span class="material-symbols-rounded">work</span></div><div class="s-row-main"><strong>加班申请 · 王五</strong><span>周六 4h · 项目赶工</span></div><div class="s-row-badge" style="background:rgba(251,191,36,.15);color:#fbbf24">待审批</div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- OA-3: 数据报表 -->
+                  <div class="screen-slide" style="background:#1a1040">
+                    <div class="s-sidebar" style="color:#c4b5fd">
+                      <div class="s-side">
+                        <div class="s-side-item"><span class="material-symbols-rounded">dashboard</span>工作台</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">approval</span>审批</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">groups</span>通讯录</div>
+                        <div class="s-side-item"><span class="material-symbols-rounded">event</span>日程</div>
+                        <div class="s-side-item active"><span class="material-symbols-rounded">bar_chart</span>报表</div>
+                      </div>
+                      <div class="s-main">
+                        <div class="s-header"><span class="s-header-title">数据报表</span><span class="s-header-right"><span class="material-symbols-rounded">download</span><span class="material-symbols-rounded">filter_list</span></span></div>
+                        <div class="s-stats" style="grid-template-columns:repeat(4,1fr)">
+                          <div class="s-stat"><span class="s-stat-num">98.2%</span><span class="s-stat-label">考勤率</span></div>
+                          <div class="s-stat"><span class="s-stat-num">12</span><span class="s-stat-label">进行中项目</span></div>
+                          <div class="s-stat"><span class="s-stat-num">¥85k</span><span class="s-stat-label">本月报销</span></div>
+                          <div class="s-stat"><span class="s-stat-num">96%</span><span class="s-stat-label">任务完成率</span></div>
+                        </div>
+                        <div class="s-list">
+                          <div class="s-row"><div class="s-row-main"><strong>研发部 · 项目进度</strong><span>整体 67%<div class="s-progress"><div class="s-progress-fill" style="width:67%;background:#c4b5fd"></div></div></span></div><div class="s-row-meta">详情</div></div>
+                          <div class="s-row"><div class="s-row-main"><strong>市场部 · 项目进度</strong><span>整体 89%<div class="s-progress"><div class="s-progress-fill" style="width:89%;background:#34d399"></div></div></span></div><div class="s-row-meta">详情</div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-nav"></div>
+          <div class="demo-info"><h4>智慧办公 OA 系统</h4><p>审批流 · 考勤 · 项目管理 · 日报周报</p></div>
+        </div>
+
+        <!-- 数据大屏 -->
+        <div class="demo-item" data-reveal="scale">
+          <div class="device-browser">
+            <div class="shell">
+              <div class="toolbar"><div class="tb-dots"><span class="tb-dot"></span><span class="tb-dot"></span><span class="tb-dot"></span></div><div class="tb-url"><span class="material-symbols-rounded" style="font-size:11px">lock</span>bi.dashboard.com/overview</div></div>
+              <div class="screen" data-slides="3">
+                <div class="screen-slides">
+                  <!-- BI-1: 运营总览 -->
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#0a1628,#0c3d5e)">
+                    <div class="s-header" style="color:#7dd3fc"><span class="s-header-title">运营总览 · 实时数据</span><span class="s-header-right"><span class="material-symbols-rounded">refresh</span><span class="material-symbols-rounded">fullscreen</span></span></div>
+                    <div class="s-stats" style="grid-template-columns:repeat(4,1fr)">
+                      <div class="s-stat" style="color:#7dd3fc"><span class="s-stat-num">¥128w</span><span class="s-stat-label">今日 GMV</span></div>
+                      <div class="s-stat" style="color:#34d399"><span class="s-stat-num">12.5w</span><span class="s-stat-label">UV · +8%</span></div>
+                      <div class="s-stat" style="color:#fbbf24"><span class="s-stat-num">3.2%</span><span class="s-stat-label">转化率</span></div>
+                      <div class="s-stat" style="color:#c4b5fd"><span class="s-stat-num">68%</span><span class="s-stat-label">次日留存</span></div>
+                    </div>
+                    <div class="s-cards" style="grid-template-columns:repeat(3,1fr)">
+                      <div class="s-card" style="color:#7dd3fc"><span class="material-symbols-rounded">trending_up</span><h4>GMV 趋势</h4><p>近7日 环比 +12%</p></div>
+                      <div class="s-card" style="color:#34d399"><span class="material-symbols-rounded">map</span><h4>地域分布</h4><p>华东 42% · 华南 28%</p></div>
+                      <div class="s-card" style="color:#fbbf24"><span class="material-symbols-rounded">devices</span><h4>终端分布</h4><p>移动端 72%</p></div>
+                    </div>
+                  </div>
+                  <!-- BI-2: 多维分析 -->
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#0a1628,#0a3050)">
+                    <div class="s-header" style="color:#7dd3fc"><span class="s-header-title">多维分析</span><span class="s-header-right"><span class="material-symbols-rounded">tune</span></span></div>
+                    <div class="s-cards">
+                      <div class="s-card" style="color:#7dd3fc"><span class="material-symbols-rounded">person_search</span><h4>用户画像</h4><p>性别 · 年龄 · 地域 · 兴趣标签</p></div>
+                      <div class="s-card" style="color:#34d399"><span class="material-symbols-rounded">track_changes</span><h4>渠道归因</h4><p>来源追踪 · 投放ROI · 转化路径</p></div>
+                      <div class="s-card" style="color:#fbbf24"><span class="material-symbols-rounded">filter_alt</span><h4>漏斗分析</h4><p>注册→下单→支付 · 流失定位</p></div>
+                      <div class="s-card" style="color:#c4b5fd"><span class="material-symbols-rounded">compare</span><h4>同环比</h4><p>自定义维度 · 多周期对比</p></div>
+                    </div>
+                  </div>
+                  <!-- BI-3: 智能告警 -->
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#0a1628,#082840)">
+                    <div class="s-header" style="color:#7dd3fc"><span class="s-header-title">智能告警中心</span><span class="s-header-right"><span class="material-symbols-rounded">settings</span></span></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(239,68,68,.15)"><span class="material-symbols-rounded" style="color:#ef4444">error</span></div><div class="s-row-main"><strong>GMV 低于日均阈值</strong><span>10:32 触发 · 已推送钉钉+邮件</span></div><div class="s-row-badge" style="background:rgba(239,68,68,.15);color:#ef4444">紧急</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(251,191,36,.15)"><span class="material-symbols-rounded" style="color:#fbbf24">warning</span></div><div class="s-row-main"><strong>支付成功率下降至 95%</strong><span>10:15 触发 · 已恢复</span></div><div class="s-row-badge" style="background:rgba(52,211,153,.15);color:#34d399">已恢复</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(96,165,250,.15)"><span class="material-symbols-rounded" style="color:#60a5fa">info</span></div><div class="s-row-main"><strong>UV 突增 · 疑似爬虫</strong><span>09:45 · 已加入黑名单</span></div><div class="s-row-badge" style="background:rgba(96,165,250,.15);color:#60a5fa">已处理</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-nav"></div>
+          <div class="demo-info"><h4>运营数据大屏</h4><p>实时可视化 · 多维分析 · 智能告警</p></div>
+        </div>
+
+      </div>
+
+      <!-- ====== 第二行：3个手机 ====== -->
+      <div class="demo-row demo-row-phone">
+
+        <!-- 电商小程序 -->
+        <div class="demo-item" data-reveal="scale">
+          <div class="device-phone">
+            <div class="shell">
+              <div class="notch"></div>
+              <div class="screen" data-slides="3">
+                <div class="screen-slides">
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#042f2e,#115e59);color:#5eead4">
+                    <div class="s-header"><span class="s-header-title">商城首页</span><span class="s-header-right"><span class="material-symbols-rounded">search</span><span class="material-symbols-rounded">shopping_cart</span></span></div>
+                    <div class="s-stats"><div class="s-stat"><span class="s-stat-num">128</span><span class="s-stat-label">今日订单</span></div><div class="s-stat"><span class="s-stat-num">23</span><span class="s-stat-label">待发货</span></div><div class="s-stat"><span class="s-stat-num">1.2k</span><span class="s-stat-label">会员</span></div></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">inventory_2</span></div><div class="s-row-main"><strong>限时秒杀 9.9 起</strong><span>已售 3.2k 件</span></div><div class="s-row-badge" style="background:rgba(239,68,68,.15);color:#ef4444">HOT</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">category</span></div><div class="s-row-main"><strong>热销榜单</strong><span>智能推荐 · 千人千面</span></div><div class="s-row-meta">新品</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">redeem</span></div><div class="s-row-main"><strong>会员积分兑换</strong><span>积分当钱花</span></div><div class="s-row-meta">兑换</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">local_offer</span></div><div class="s-row-main"><strong>优惠券中心</strong><span>满 100 减 20</span></div><div class="s-row-meta">领取</div></div>
+                    </div>
+                    <div class="s-tabs"><span class="s-tab active">首页</span><span class="s-tab">分类</span><span class="s-tab">购物车</span><span class="s-tab">我的</span></div>
+                  </div>
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#042f2e,#134e4a);color:#5eead4">
+                    <div class="s-header"><span class="s-header-title">订单中心</span><span class="s-header-right"><span class="material-symbols-rounded">filter_list</span></span></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">receipt_long</span></div><div class="s-row-main"><strong>#20250228001</strong><span>待付款 · ¥89.00</span></div><div class="s-row-badge" style="background:rgba(251,191,36,.15);color:#fbbf24">去支付</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">local_shipping</span></div><div class="s-row-main"><strong>#20250227002</strong><span>待收货 · 已发出</span></div><div class="s-row-badge" style="background:rgba(96,165,250,.15);color:#60a5fa">查物流</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">check_circle</span></div><div class="s-row-main"><strong>#20250226003</strong><span>已完成 · ¥256.00</span></div><div class="s-row-badge" style="background:rgba(52,211,153,.15);color:#34d399">再来一单</div></div>
+                    </div>
+                    <div class="s-tabs"><span class="s-tab">全部</span><span class="s-tab">待付款</span><span class="s-tab active">待发货</span><span class="s-tab">售后</span></div>
+                  </div>
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#042f2e,#0d3d38);color:#5eead4">
+                    <div class="s-header"><span class="s-header-title">分销中心</span><span class="s-header-right"><span class="material-symbols-rounded">qr_code_2</span></span></div>
+                    <div class="s-stats"><div class="s-stat"><span class="s-stat-num">56</span><span class="s-stat-label">我的团队</span></div><div class="s-stat"><span class="s-stat-num">¥1,280</span><span class="s-stat-label">可提现</span></div><div class="s-stat"><span class="s-stat-num">No.12</span><span class="s-stat-label">排名</span></div></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">person</span></div><div class="s-row-main"><strong>一级 · 张三</strong><span>昨日 +¥120</span></div><div class="s-row-meta">3人</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">group</span></div><div class="s-row-main"><strong>二级 · 李四</strong><span>佣金 8%</span></div><div class="s-row-meta">邀请</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(94,234,212,.15)"><span class="material-symbols-rounded">share</span></div><div class="s-row-main"><strong>生成推广海报</strong><span>一键分享到朋友圈</span></div><div class="s-row-meta">生成</div></div>
+                    </div>
+                    <div class="s-tabs"><span class="s-tab">团队</span><span class="s-tab active">佣金</span><span class="s-tab">排行</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="home-btn"></div>
+            </div>
+          </div>
+          <div class="demo-nav"></div>
+          <div class="demo-info"><h4>多商户电商小程序</h4><p>商城 · 分销 · 会员积分</p></div>
+        </div>
+
+        <!-- 医疗预约 APP -->
+        <div class="demo-item" data-reveal="scale">
+          <div class="device-phone">
+            <div class="shell">
+              <div class="notch"></div>
+              <div class="screen" data-slides="3">
+                <div class="screen-slides">
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#350a13,#9f1239);color:#fda4af">
+                    <div class="s-header"><span class="s-header-title">预约挂号</span><span class="s-header-right"><span class="material-symbols-rounded">calendar_today</span></span></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">medical_services</span></div><div class="s-row-main"><strong>内科 · 王主任</strong><span>今日余 12 号源</span></div><div class="s-row-badge" style="background:rgba(52,211,153,.15);color:#34d399">可约</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">vaccines</span></div><div class="s-row-main"><strong>儿科 · 李医生</strong><span>明日余 8 号源</span></div><div class="s-row-badge" style="background:rgba(52,211,153,.15);color:#34d399">可约</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">healing</span></div><div class="s-row-main"><strong>中医科 · 赵教授</strong><span>本周四下午</span></div><div class="s-row-badge" style="background:rgba(251,191,36,.15);color:#fbbf24">紧张</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">psychology</span></div><div class="s-row-main"><strong>心理科 · 孙医生</strong><span>需提前 3 天预约</span></div><div class="s-row-meta">预约</div></div>
+                    </div>
+                    <div class="s-tabs"><span class="s-tab active">预约</span><span class="s-tab">问诊</span><span class="s-tab">报告</span><span class="s-tab">我的</span></div>
+                  </div>
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#350a13,#881337);color:#fda4af">
+                    <div class="s-header"><span class="s-header-title">在线问诊</span><span class="s-header-right"><span class="material-symbols-rounded">chat</span></span></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">video_camera_front</span></div><div class="s-row-main"><strong>张医生 · 内科</strong><span>视频问诊中</span></div><div class="s-row-badge" style="background:rgba(52,211,153,.15);color:#34d399">进入</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">medication</span></div><div class="s-row-main"><strong>李医生 · 儿科</strong><span>已开处方 · 待取药</span></div><div class="s-row-badge" style="background:rgba(96,165,250,.15);color:#60a5fa">取处方</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">history</span></div><div class="s-row-main"><strong>赵教授 · 中医</strong><span>2/20 · 已结束</span></div><div class="s-row-meta">回看</div></div>
+                    </div>
+                    <div class="s-tabs"><span class="s-tab active">问诊中</span><span class="s-tab">历史</span><span class="s-tab">处方</span></div>
+                  </div>
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#350a13,#4c0519);color:#fda4af">
+                    <div class="s-header"><span class="s-header-title">报告查询</span><span class="s-header-right"><span class="material-symbols-rounded">download</span></span></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">bloodtype</span></div><div class="s-row-main"><strong>血常规</strong><span>2025-02-25 · 已出<div class="s-progress"><div class="s-progress-fill" style="width:100%;background:#34d399"></div></div></span></div><div class="s-row-meta">查看</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">radiology</span></div><div class="s-row-main"><strong>CT 胸部平扫</strong><span>2025-02-20 · 已出<div class="s-progress"><div class="s-progress-fill" style="width:100%;background:#34d399"></div></div></span></div><div class="s-row-meta">PDF</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(253,164,175,.15)"><span class="material-symbols-rounded">monitor_heart</span></div><div class="s-row-main"><strong>心电图</strong><span>2025-02-28 · 检测中<div class="s-progress"><div class="s-progress-fill" style="width:45%;background:#fbbf24"></div></div></span></div><div class="s-row-meta">等待</div></div>
+                    </div>
+                    <div class="s-tabs"><span class="s-tab active">检验</span><span class="s-tab">影像</span><span class="s-tab">体检</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="home-btn"></div>
+            </div>
+          </div>
+          <div class="demo-nav"></div>
+          <div class="demo-info"><h4>医疗预约挂号 APP</h4><p>预约 · 问诊 · 报告查询</p></div>
+        </div>
+
+        <!-- 在线教育 -->
+        <div class="demo-item" data-reveal="scale">
+          <div class="device-phone">
+            <div class="shell">
+              <div class="notch"></div>
+              <div class="screen" data-slides="3">
+                <div class="screen-slides">
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#2a1a04,#92400e);color:#fcd34d">
+                    <div class="s-header"><span class="s-header-title">课程</span><span class="s-header-right"><span class="material-symbols-rounded">search</span></span></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(252,211,77,.15)"><span class="material-symbols-rounded">play_circle</span></div><div class="s-row-main"><strong>前端进阶 · 直播</strong><span>今晚 19:00 · 已报名</span></div><div class="s-row-badge" style="background:rgba(239,68,68,.15);color:#ef4444">LIVE</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(252,211,77,.15)"><span class="material-symbols-rounded">video_library</span></div><div class="s-row-main"><strong>Vue3 实战 · 录播</strong><span>进度 60%<div class="s-progress"><div class="s-progress-fill" style="width:60%;background:#fcd34d"></div></div></span></div><div class="s-row-meta">继续</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(252,211,77,.15)"><span class="material-symbols-rounded">quiz</span></div><div class="s-row-main"><strong>每日一练 · 算法</strong><span>已坚持 28 天</span></div><div class="s-row-badge" style="background:rgba(52,211,153,.15);color:#34d399">打卡</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(252,211,77,.15)"><span class="material-symbols-rounded">school</span></div><div class="s-row-main"><strong>Python 入门</strong><span>进度 100%<div class="s-progress"><div class="s-progress-fill" style="width:100%;background:#34d399"></div></div></span></div><div class="s-row-badge" style="background:rgba(52,211,153,.15);color:#34d399">已完成</div></div>
+                    </div>
+                    <div class="s-tabs"><span class="s-tab active">首页</span><span class="s-tab">直播</span><span class="s-tab">题库</span><span class="s-tab">我的</span></div>
+                  </div>
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#2a1a04,#78350f);color:#fcd34d">
+                    <div class="s-header"><span class="s-header-title">直播 · 前端进阶</span><span class="s-header-right"><span class="material-symbols-rounded">closed_caption</span></span></div>
+                    <div class="s-stats"><div class="s-stat"><span class="s-stat-num">128</span><span class="s-stat-label">在线</span></div><div class="s-stat"><span class="s-stat-num">连麦中</span><span class="s-stat-label">已开启</span></div><div class="s-stat"><span class="s-stat-num">已签到</span><span class="s-stat-label">96%</span></div></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-main"><strong>课件 · 第3章 组件化</strong><span>PPT 同步中</span></div><div class="s-row-meta">白板</div></div>
+                      <div class="s-row"><div class="s-row-main"><strong>弹幕提问</strong><span>老师已回复 12 条</span></div><div class="s-row-meta">互动</div></div>
+                      <div class="s-row"><div class="s-row-main"><strong>课堂练习</strong><span>限时 5 分钟</span></div><div class="s-row-badge" style="background:rgba(239,68,68,.15);color:#ef4444">进行中</div></div>
+                    </div>
+                    <div class="s-tabs"><span class="s-tab active">直播</span><span class="s-tab">回放</span><span class="s-tab">资料</span></div>
+                  </div>
+                  <div class="screen-slide" style="background:linear-gradient(160deg,#2a1a04,#451a03);color:#fcd34d">
+                    <div class="s-header"><span class="s-header-title">刷题</span><span class="s-header-right"><span class="material-symbols-rounded">history</span></span></div>
+                    <div class="s-stats"><div class="s-stat"><span class="s-stat-num">120</span><span class="s-stat-label">已练题</span></div><div class="s-stat"><span class="s-stat-num">85%</span><span class="s-stat-label">正确率</span></div><div class="s-stat"><span class="s-stat-num">8</span><span class="s-stat-label">错题待巩固</span></div></div>
+                    <div class="s-list">
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(252,211,77,.15)"><span class="material-symbols-rounded">check_box</span></div><div class="s-row-main"><strong>单选题 · 120 题</strong><span>正确率 85%<div class="s-progress"><div class="s-progress-fill" style="width:85%;background:#34d399"></div></div></span></div><div class="s-row-meta">继续</div></div>
+                      <div class="s-row"><div class="s-row-icon" style="background:rgba(252,211,77,.15)"><span class="material-symbols-rounded">code</span></div><div class="s-row-main"><strong>编程题 · 错题本 8</strong><span>待巩固<div class="s-progress"><div class="s-progress-fill" style="width:30%;background:#fbbf24"></div></div></span></div><div class="s-row-meta">练习</div></div>
+                    </div>
+                    <div class="s-tabs"><span class="s-tab">全部</span><span class="s-tab active">错题</span><span class="s-tab">成绩</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="home-btn"></div>
+            </div>
+          </div>
+          <div class="demo-nav"></div>
+          <div class="demo-info"><h4>在线教育平台</h4><p>直播 · 录播 · 题库刷题</p></div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TECH MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-chip"><span class="material-symbols-rounded">code</span>React / Vue</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">dns</span>Node.js</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">data_object</span>Python</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">coffee</span>Java / Spring</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">database</span>MySQL / PostgreSQL</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">storage</span>MongoDB / Redis</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">deployed_code</span>Docker / K8s</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">cloud</span>阿里云 / 腾讯云</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">phone_iphone</span>Flutter / RN</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">smart_toy</span>AI / 大模型</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">account_tree</span>微服务架构</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">shield</span>安全防护</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">code</span>React / Vue</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">dns</span>Node.js</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">data_object</span>Python</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">coffee</span>Java / Spring</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">database</span>MySQL / PostgreSQL</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">storage</span>MongoDB / Redis</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">deployed_code</span>Docker / K8s</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">cloud</span>阿里云 / 腾讯云</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">phone_iphone</span>Flutter / RN</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">smart_toy</span>AI / 大模型</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">account_tree</span>微服务架构</div>
+    <div class="marquee-chip"><span class="material-symbols-rounded">shield</span>安全防护</div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head sec-head-center" data-reveal>
+      <div class="sec-label"><span class="material-symbols-rounded">sell</span> 价格方案</div>
+      <h2 class="sec-title">透明报价，丰俭由人</h2>
+      <p class="sec-desc">按需选择，不花冤枉钱。具体价格以实际需求评估为准</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan" data-reveal>
+        <div class="plan-name">轻量版</div>
+        <div class="plan-price">¥680 <small>起</small></div>
+        <p class="plan-desc">个人创业 / 小项目试水</p>
+        <ul class="plan-list">
+          <li><span class="material-symbols-rounded">check_circle</span>小程序 / H5 页面</li>
+          <li><span class="material-symbols-rounded">check_circle</span>精美UI设计（5页内）</li>
+          <li><span class="material-symbols-rounded">check_circle</span>基础功能模块</li>
+          <li><span class="material-symbols-rounded">check_circle</span>3个月免费维护</li>
+          <li><span class="material-symbols-rounded">check_circle</span>源代码完整交付</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollTo('#contact')">开始咨询</button>
+      </div>
+      <div class="plan hot" data-reveal>
+        <div class="plan-name">专业版</div>
+        <div class="plan-price">¥1,860 <small>起</small></div>
+        <p class="plan-desc">中小企业数字化转型首选</p>
+        <ul class="plan-list">
+          <li><span class="material-symbols-rounded">check_circle</span>APP / 管理系统开发</li>
+          <li><span class="material-symbols-rounded">check_circle</span>高端定制 UI/UX</li>
+          <li><span class="material-symbols-rounded">check_circle</span>完整业务功能模块</li>
+          <li><span class="material-symbols-rounded">check_circle</span>对接支付 / 物流 / 短信</li>
+          <li><span class="material-symbols-rounded">check_circle</span>6个月免费维护</li>
+          <li><span class="material-symbols-rounded">check_circle</span>7×12 技术响应</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollTo('#contact')">立即咨询</button>
+      </div>
+      <div class="plan" data-reveal>
+        <div class="plan-name">企业版</div>
+        <div class="plan-price">按需 <small>报价</small></div>
+        <p class="plan-desc">大型项目 / 复杂业务场景</p>
+        <ul class="plan-list">
+          <li><span class="material-symbols-rounded">check_circle</span>全平台解决方案</li>
+          <li><span class="material-symbols-rounded">check_circle</span>架构咨询 & 技术顾问</li>
+          <li><span class="material-symbols-rounded">check_circle</span>高并发 / 高可用</li>
+          <li><span class="material-symbols-rounded">check_circle</span>私有化部署</li>
+          <li><span class="material-symbols-rounded">check_circle</span>12个月免费维护</li>
+          <li><span class="material-symbols-rounded">check_circle</span>专属项目经理</li>
+          <li><span class="material-symbols-rounded">check_circle</span>7×24 全天候支持</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollTo('#contact')">获取报价</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-bg">
+  <div class="wrap">
+    <div class="sec-head sec-head-center" data-reveal>
+      <div class="sec-label"><span class="material-symbols-rounded">verified</span> 为什么选我们</div>
+      <h2 class="sec-title">靠谱，是最硬的实力</h2>
+      <p class="sec-desc">在淘宝做开发，信任是第一位的</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card" data-reveal>
+        <div class="why-icon"><span class="material-symbols-rounded">gavel</span></div>
+        <div>
+          <h4>淘宝担保交易</h4>
+          <p>走淘宝正规流程，先验收满意再确认收货。钱在平台，零风险。</p>
+        </div>
+      </div>
+      <div class="why-card" data-reveal>
+        <div class="why-icon"><span class="material-symbols-rounded">group</span></div>
+        <div>
+          <h4>正经技术团队</h4>
+          <p>不是兼职接单的个人，是全职团队协作。产品、设计、前后端、测试齐配。</p>
+        </div>
+      </div>
+      <div class="why-card" data-reveal>
+        <div class="why-icon"><span class="material-symbols-rounded">folder_zip</span></div>
+        <div>
+          <h4>源码全部给你</h4>
+          <p>代码100%交付，文档齐全，不做任何保留。项目完全归你所有。</p>
+        </div>
+      </div>
+      <div class="why-card" data-reveal>
+        <div class="why-icon"><span class="material-symbols-rounded">bolt</span></div>
+        <div>
+          <h4>快，是真的快</h4>
+          <p>标准项目最快7天交付。紧急项目可加急，不拖不磨叽。</p>
+        </div>
+      </div>
+      <div class="why-card" data-reveal>
+        <div class="why-icon"><span class="material-symbols-rounded">sync</span></div>
+        <div>
+          <h4>改到你满意</h4>
+          <p>需求范围内不限次数修改。你说不对的地方，我们就改，就这么简单。</p>
+        </div>
+      </div>
+      <div class="why-card" data-reveal>
+        <div class="why-icon"><span class="material-symbols-rounded">health_and_safety</span></div>
+        <div>
+          <h4>售后不跑路</h4>
+          <p>免费维保期内全力响应，Bug终身免费修。淘宝店铺天天在，跑不了。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head sec-head-center" data-reveal>
+      <div class="sec-label"><span class="material-symbols-rounded">forum</span> 客户反馈</div>
+      <h2 class="sec-title">他们的评价，就是我们的简历</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review" data-reveal>
+        <div class="review-stars">
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+        </div>
+        <p class="review-text">电商小程序从需求对接到上线15天搞定，功能完善界面好看，上线后日活破5000。沟通很顺畅，需求理解精准，省了很多扯皮的时间。</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,var(--mint),var(--sky))">张</div>
+          <div class="review-meta"><h5>张先生</h5><p>电商品牌创始人</p></div>
+        </div>
+      </div>
+      <div class="review" data-reveal>
+        <div class="review-stars">
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+        </div>
+        <p class="review-text">合作过不下五个开发团队了，这次体验最好。ERP上线快半年了，运行稳定零故障。技术确实过硬，沟通也专业，不会瞎承诺。</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,var(--blue),var(--violet))">李</div>
+          <div class="review-meta"><h5>李经理</h5><p>制造企业 IT 负责人</p></div>
+        </div>
+      </div>
+      <div class="review" data-reveal>
+        <div class="review-stars">
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+          <span class="material-symbols-rounded">star</span>
+        </div>
+        <p class="review-text">APP做得很精致，用户都说体验流畅。最感动的是售后——上线后有个小问题，消息发过去10分钟就修好了。这种靠谱程度，必须好评。</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,var(--amber),var(--rose))">王</div>
+          <div class="review-meta"><h5>王女士</h5><p>教育机构运营总监</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-card" data-reveal="scale">
+      <h2 class="cta-title">有想法？聊一聊，不收费</h2>
+      <p class="cta-desc">不管你的项目大小、预算多少，先聊聊需求不吃亏。专业顾问在线，给你最实在的建议。</p>
+      <div class="cta-btns">
+        <a href="https://shop544866897.taobao.com/?spm=a21n57.shop_search.0.0.6f211513Dwc1BC" target="_blank" class="btn-fill">
+          <span class="material-symbols-rounded">storefront</span>
+          淘宝店铺下单
+        </a>
+        <a href="https://shop544866897.taobao.com/?spm=a21n57.shop_search.0.0.6f211513Dwc1BC" target="_blank" class="btn-ghost">
+          <span class="material-symbols-rounded">chat</span>
+          淘宝旺旺咨询
+        </a>
+      </div>
+      <div class="cta-contacts">
+        <div class="cta-chip"><span class="material-symbols-rounded">storefront</span>淘宝搜索「小羊快办软件开发」</div>
+        <div class="cta-chip"><span class="material-symbols-rounded">mail</span>联系方式见淘宝店铺</div>
+        <div class="cta-chip"><span class="material-symbols-rounded">schedule</span>响应时间 < 30分钟</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="#services">服务项目</a>
+      <a href="#process">开发流程</a>
+      <a href="#showcase">案例展示</a>
+      <a href="#pricing">价格方案</a>
+      <a href="https://shop544866897.taobao.com/?spm=a21n57.shop_search.0.0.6f211513Dwc1BC" target="_blank">淘宝店铺</a>
+    </div>
+    <p>&copy; 2026 小羊快办软件开发 · 淘宝店铺诚信经营</p>
+  </div>
+</footer>
+
+<script>
+function scrollTo(sel){document.querySelector(sel)?.scrollIntoView({behavior:'smooth'})}
+
+/* Nav solid on scroll */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+
+/* Mobile menu */
+const burger=document.getElementById('burger');
+const menu=document.getElementById('navMenu');
+burger.addEventListener('click',()=>{menu.classList.toggle('open')});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+/* Scroll reveal with stagger */
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      const parent=e.target.closest('.services-grid,.demo-row,.pricing-grid,.why-grid,.reviews-grid,.steps');
+      if(parent){
+        const siblings=[...parent.querySelectorAll('[data-reveal]')];
+        const idx=siblings.indexOf(e.target);
+        e.target.style.transitionDelay=`${idx*80}ms`;
+      }
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el=>obs.observe(el));
+
+
+/* Smooth anchor */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();scrollTo(a.getAttribute('href'))});
+});
+
+/* Service card tilt */
+document.querySelectorAll('.svc').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(800px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform=''});
+});
+
+/* Demo device slide navigation */
+document.querySelectorAll('.demo-item').forEach(item=>{
+  const screen=item.querySelector('.screen');
+  const slides=screen.querySelector('.screen-slides');
+  const total=parseInt(screen.dataset.slides)||1;
+  const navWrap=item.querySelector('.demo-nav');
+  let cur=0;
+
+  for(let i=0;i<total;i++){
+    const dot=document.createElement('button');
+    dot.className='demo-dot'+(i===0?' active':'');
+    dot.addEventListener('click',()=>goTo(i));
+    navWrap.appendChild(dot);
+  }
+
+  function goTo(idx){
+    cur=idx;
+    slides.style.transform=`translateX(-${cur*100}%)`;
+    navWrap.querySelectorAll('.demo-dot').forEach((d,j)=>d.classList.toggle('active',j===cur));
+  }
+
+  let autoTimer=setInterval(()=>goTo((cur+1)%total),4000);
+  item.addEventListener('mouseenter',()=>clearInterval(autoTimer));
+  item.addEventListener('mouseleave',()=>{autoTimer=setInterval(()=>goTo((cur+1)%total),4000);});
+});
+
+
+</script>
+<script type="module">
+import createGlobe from 'https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm';
+
+const canvas=document.getElementById('globe-canvas');
+if(canvas){
+  let phi=0,pointerDown=false,pointerX=0,dragVelocity=0;
+  let width=canvas.offsetWidth;
+  window.addEventListener('resize',()=>{width=canvas.offsetWidth});
+
+  const THETA=.25;
+  const labels=[...document.querySelectorAll('.g-label')];
+  const labelData=labels.map(el=>({
+    el,
+    lat:+el.dataset.lat*Math.PI/180,
+    lon:+el.dataset.lon*Math.PI/180
+  }));
+
+  function updateLabels(){
+    const R=width/2*.76;
+    const cosT=Math.cos(THETA),sinT=Math.sin(THETA);
+    labelData.forEach(({el,lat,lon})=>{
+      const cosLat=Math.cos(lat),sinLat=Math.sin(lat);
+      const lonR=lon-phi-Math.PI;
+      const x=cosLat*Math.sin(lonR);
+      const y_=-sinLat;
+      const z=cosLat*Math.cos(lonR);
+      const y=y_*cosT-z*sinT;
+      const zr=y_*sinT+z*cosT;
+
+      const sx=x*R, sy=y*R;
+
+      if(zr<-.05){
+        el.style.opacity='0';
+        el.style.pointerEvents='none';
+        el.style.transform=`translate(calc(-50% + ${sx}px),calc(-50% + ${sy}px)) scale(.6)`;
+        return;
+      }
+
+      const fade=Math.min(1,Math.max(0,(zr+.05)/.3));
+      const scale=.75+fade*.25;
+      el.style.opacity=fade;
+      el.style.pointerEvents=fade>.3?'auto':'none';
+      el.style.zIndex=Math.round(zr*50)+50;
+      el.style.transform=`translate(calc(-50% + ${sx}px),calc(-50% + ${sy}px)) scale(${scale})`;
+    });
+    requestAnimationFrame(updateLabels);
+  }
+  updateLabels();
+
+  const globe=createGlobe(canvas,{
+    devicePixelRatio:2,
+    width:width*2,
+    height:width*2,
+    phi:0,
+    theta:THETA,
+    dark:1,
+    diffuse:3,
+    mapSamples:30000,
+    mapBrightness:4.5,
+    baseColor:[.15,.2,.28],
+    markerColor:[.2,.83,.6],
+    glowColor:[.08,.16,.28],
+    markers:[
+      {location:[39.9,116.4],size:.06},
+      {location:[35.7,139.7],size:.05},
+      {location:[37.77,-122.42],size:.05},
+      {location:[51.51,-.13],size:.05},
+      {location:[1.35,103.82],size:.04},
+      {location:[-33.87,151.21],size:.04},
+      {location:[28.61,77.23],size:.04},
+      {location:[22.3,114.17],size:.05},
+      {location:[48.86,2.35],size:.04},
+      {location:[40.71,-74.01],size:.05},
+      {location:[-23.55,-46.63],size:.04},
+      {location:[55.76,37.62],size:.04},
+      {location:[25.03,121.57],size:.04},
+      {location:[34.05,-118.24],size:.04},
+    ],
+    onRender:(state)=>{
+      if(!pointerDown){
+        phi+=.003;
+        phi+=dragVelocity;
+        dragVelocity*=.95;
+      }
+      state.phi=phi;
+      state.width=width*2;
+      state.height=width*2;
+    }
+  });
+
+  canvas.addEventListener('pointerdown',(e)=>{
+    pointerDown=true;pointerX=e.clientX;
+    canvas.style.cursor='grabbing';
+  });
+  window.addEventListener('pointerup',()=>{
+    pointerDown=false;canvas.style.cursor='grab';
+  });
+  window.addEventListener('pointermove',(e)=>{
+    if(!pointerDown)return;
+    const delta=e.clientX-pointerX;
+    pointerX=e.clientX;
+    dragVelocity=delta/200;
+    phi+=delta/200;
+  });
+}
+</script>
+</body>
+</html>
